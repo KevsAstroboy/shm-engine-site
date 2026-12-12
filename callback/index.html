@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SHM Engine – Connecting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>Connecting to SHM Engine…</h1>
+<p class="meta" id="msg">Returning to the SHM Engine dashboard.</p>
+<p><a id="go" href="#">Continue to the dashboard</a></p>
+<footer><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a></footer>
+</main>
+<script>
+  // TikTok redirects here with ?code=...&state=... after the user authorises the app.
+  // This page only relays those parameters to the SHM Engine dashboard running on the
+  // team's own computer. Nothing is stored or sent anywhere else.
+  (function () {
+    var q = window.location.search;
+    var target = "http://localhost:8765/callback" + q;
+    var p = new URLSearchParams(q);
+    document.getElementById("go").href = target;
+    if (p.get("error")) {
+      document.getElementById("msg").textContent = "Authorisation was cancelled or failed: " + p.get("error");
+      return;
+    }
+    if (p.get("code")) { window.location.replace(target); }
+    else { document.getElementById("msg").textContent = "No authorisation code received."; }
+  })();
+</script>
+</body>
+</html>
