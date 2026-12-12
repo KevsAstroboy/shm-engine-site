@@ -23,7 +23,8 @@
     var DEFAUT = "http://localhost:8788";
     var AUTORISES = [
       /^http:\/\/(localhost|127\.0\.0\.1):8788$/,
-      /^https:\/\/[a-z0-9-]+\.(ngrok-free\.app|ngrok-free\.dev|ngrok\.app|ngrok\.dev|ngrok\.io)$/
+      /^https:\/\/[a-z0-9-]+\.(ngrok-free\.app|ngrok-free\.dev|ngrok\.app|ngrok\.dev|ngrok\.io)$/,
+      /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/
     ];
     var q = window.location.search;
     var p = new URLSearchParams(q);
