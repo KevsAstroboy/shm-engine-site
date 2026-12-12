@@ -16,12 +16,28 @@
 </main>
 <script>
   // TikTok redirects here with ?code=...&state=... after the user authorises the app.
-  // This page only relays those parameters to the SHM Engine dashboard running on the
-  // team's own computer. Nothing is stored or sent anywhere else.
+  // This page only relays those parameters back to the SHM Engine dashboard that started
+  // the request. The dashboard address is carried in `state` and must be on the allow-list
+  // below (the team's own computer or its private sharing tunnel). Nothing is stored.
   (function () {
+    var DEFAUT = "http://localhost:8788";
+    var AUTORISES = [
+      /^http:\/\/(localhost|127\.0\.0\.1):8788$/,
+      /^https:\/\/[a-z0-9-]+\.(ngrok-free\.app|ngrok-free\.dev|ngrok\.app|ngrok\.dev|ngrok\.io)$/
+    ];
     var q = window.location.search;
-    var target = "http://localhost:8788/callback" + q;
     var p = new URLSearchParams(q);
+    var base = DEFAUT;
+    try {
+      var morceau = (p.get("state") || "").split(".")[1];
+      if (morceau) {
+        var b64 = morceau.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var candidat = atob(b64);
+        if (AUTORISES.some(function (r) { return r.test(candidat); })) base = candidat;
+      }
+    } catch (e) { base = DEFAUT; }
+    var target = base + "/callback" + q;
     document.getElementById("go").href = target;
     if (p.get("error")) {
       document.getElementById("msg").textContent = "Authorisation was cancelled or failed: " + p.get("error");
